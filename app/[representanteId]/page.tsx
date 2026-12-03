@@ -36,10 +36,14 @@ export default async function RepresentantePage({ params }: { params: Promise<{ 
     },
      "119294": {
       id: "119294",
-      nome: " Narcisio Marques Da Silva",
+      nome: "Narcisio Marques Da Silva",
       whatsapp: "5511974805837",
     },
-
+    "164146": {
+      id: "164146",
+      nome: "Wanessa Kristiny Chagas Faustino",
+      whatsapp: "5563992182456",
+    },
   "135302": {
       id: "135302",
       nome: "Antonia Erivania Delmiro Jacinto",
