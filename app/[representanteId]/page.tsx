@@ -40,10 +40,10 @@ export default async function RepresentantePage({ params }: { params: Promise<{ 
       whatsapp: "5511974805837",
     },
 
-  "164146": {
-      id: "164146",
-      nome: "Wanessa Kristiny Chagas Faustino",
-      whatsapp: "5563992182456",
+  "135302": {
+      id: "135302",
+      nome: "Antonia Erivania Delmiro Jacinto",
+      whatsapp: "558498410187",
     },
 }
 
