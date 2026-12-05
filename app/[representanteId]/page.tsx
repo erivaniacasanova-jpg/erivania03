@@ -9,20 +9,10 @@ export default async function RepresentantePage({ params }: { params: Promise<{ 
       nome: "Aline Aparecida Melo",
       whatsapp: "553193371195",
      },
-    "191651": {
-      id: "191651",
-      nome: " Gilmar Goncalves De Paula",
-      whatsapp: "5522998914547",
-    },
     "114874": {
       id: "114874",
       nome: "Renato De Fátima De Oliveira",
       whatsapp: "5524999827813",
-    },
-     "96016": {
-      id: "96016",
-      nome: "Alex Lourenço",
-      whatsapp: "5524981472604",
     },
     "109636": {
       id: "109636",
