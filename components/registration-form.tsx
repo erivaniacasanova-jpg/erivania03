@@ -771,11 +771,14 @@ export default function RegistrationForm({ representante }: RegistrationFormProp
           {step < 6 ? (
             <Button type="button" onClick={goNext} disabled={!canContinue()} className="bg-blue-600 hover:bg-blue-700 text-white">{"Continuar"}</Button>
           ) : (
-            !submitted && (
-              <Button type="button" onClick={handleSubmit} disabled={loading || !canContinue()} className="bg-blue-600 hover:bg-blue-700 text-white">
-                {"Sim, quero continuar"}
-              </Button>
-            )
+            <Button
+              type="button"
+              onClick={handleSubmit}
+              disabled={loading || submitted || !canContinue()}
+              className="bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              {loading || submitted ? "Enviando..." : "Sim, quero continuar"}
+            </Button>
           )}
         </div>
       </form>
