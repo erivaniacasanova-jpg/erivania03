@@ -77,6 +77,3 @@ export default async function RepresentantePage({ params }: { params: Promise<{ 
     </main>
   )
   }
-
-
-}
