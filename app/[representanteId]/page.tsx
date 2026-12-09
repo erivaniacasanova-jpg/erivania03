@@ -1,5 +1,3 @@
-{
-
 import RegistrationForm from "@/components/registration-form"
 export default async function RepresentantePage({ params }: { params: Promise<{ representanteId: string }> }) {
   const { representanteId } = await params
