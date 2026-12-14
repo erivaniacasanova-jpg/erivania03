@@ -405,11 +405,10 @@ export default function RegistrationForm({ representante }: RegistrationFormProp
     }
   }
 
-  useEffect(() => {
-    const video = document.createElement("video")
-    video.preload = "auto"
-    video.src = "https://myehbxfidszreorsaexi.supabase.co/storage/v1/object/public/adesao/adesao.mp4"
-    video.load()
+ useEffect(() => {
+    const preloadImg = new Image()
+    preloadImg.decoding = "async"
+    preloadImg.src = "https://pub-99b32f2012fe45899e7ed19539488d38.r2.dev/pagamento.jpeg"
   }, [])
 
   // ── Step indicator ──
