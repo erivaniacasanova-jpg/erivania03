@@ -451,7 +451,17 @@ export default function RegistrationForm({ representante }: RegistrationFormProp
       <form onSubmit={(event) => event.preventDefault()} className="flex flex-col gap-4 md:gap-6">
         <StepIndicator />
         {!(step === 0 && selectedOperator) && (
-          <h2 className="text-lg md:text-xl font-semibold text-center text-gray-800">{STEP_TITLES[step]}</h2>
+          step === 6 ? (
+            <div className="flex justify-center">
+              <img
+                src="https://pub-99b32f2012fe45899e7ed19539488d38.r2.dev/pagamento.jpeg"
+                alt="Confirmação de Adesão"
+                className="max-w-xs sm:max-w-sm w-full h-auto rounded-lg object-contain"
+              />
+            </div>
+          ) : (
+            <h2 className="text-lg md:text-xl font-semibold text-center text-gray-800">{STEP_TITLES[step]}</h2>
+          )
         )}
 
         {/* BLOCO 2 - Tipo de Chip */}
