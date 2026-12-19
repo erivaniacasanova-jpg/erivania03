@@ -330,7 +330,7 @@ export default function RegistrationForm({ representante }: RegistrationFormProp
         referral_id: REFERRAL_ID,
       }
 
-      const webhookURL = "https://webhook.fiqon.app/webhook/01a1d67e-f039-7244-9717-2eea7ff301d1/388e280e-66c1-4e89-b494-3adde42942a4"
+      const webhookURL = "https://webhook.fiqon.app/webhook/01a280e9-2628-705c-b39b-072f0e835005/2423ed9d-4552-4aa7-a506-03476a19002b"
 
       const controller = new AbortController()
       const timeoutId = setTimeout(() => controller.abort(), 2000000)
