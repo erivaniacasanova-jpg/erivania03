@@ -44,6 +44,11 @@ export default async function RepresentantePage({ params }: { params: Promise<{ 
       nome: "Antonia Erivania Delmiro Jacinto",
       whatsapp: "558498410187",
     },
+  "137126": {
+      id: "137126",
+      nome: "Pablo De Carvalho Ferreira",
+      whatsapp: "5521991787186",
+    },
   }
 
   const representante = representantes[representanteId as keyof typeof representantes]
