@@ -4,11 +4,6 @@ export default async function RepresentantePage({ params }: { params: Promise<{ 
   const { representanteId } = await params
 
   const representantes = {
-    "153542": {
-      id: "153542",
-      nome: "Aline Aparecida Melo",
-      whatsapp: "553193371195",
-    },
     "114874": {
       id: "114874",
       nome: "Renato De Fátima De Oliveira",
@@ -18,11 +13,6 @@ export default async function RepresentantePage({ params }: { params: Promise<{ 
       id: "109636",
       nome: "Joao Marcio De Assafrao",
       whatsapp: "5521970792051",
-    },
-    "117623": {
-      id: "117623",
-      nome: "José Fernando Dos Santos Silva",
-      whatsapp: "556291476631",
     },
     "119294": {
       id: "119294",
