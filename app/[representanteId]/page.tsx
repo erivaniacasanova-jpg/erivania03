@@ -19,13 +19,10 @@ export default async function RepresentantePage({
   const { representanteId } = await params
 
   let representante: { id: string; nome: string; whatsapp: string } | null = null
-  let debugInfo = ""
 
   const idNumero = Number(representanteId)
 
-  if (!Number.isInteger(idNumero)) {
-    debugInfo = `ID inválido: ${representanteId}`
-  } else {
+  if (Number.isInteger(idNumero)) {
     const endpoint =
       `${SUPABASE_URL}/rest/v1/representanteserivania03` +
       `?ID=eq.${encodeURIComponent(String(idNumero))}` +
@@ -38,9 +35,7 @@ export default async function RepresentantePage({
       })
       const body = await res.text()
 
-      if (!res.ok) {
-        debugInfo = `HTTP ${res.status}: ${body}`
-      } else {
+      if (res.ok) {
         const rows = JSON.parse(body) as RepresentanteDbRow[]
         const row = rows[0]
         if (row && row.NOME) {
@@ -49,12 +44,10 @@ export default async function RepresentantePage({
             nome: row.NOME,
             whatsapp: row.WHATSAPP ?? "",
           }
-        } else {
-          debugInfo = `200 vazio: ${body}`
         }
       }
-    } catch (err) {
-      debugInfo = `FETCH_ERR: ${err instanceof Error ? err.message : String(err)}`
+    } catch {
+      // Falha de rede: mantém representante como null para exibir a mensagem padrão.
     }
   }
 
@@ -64,7 +57,6 @@ export default async function RepresentantePage({
         <div className="mx-auto max-w-4xl w-full px-3 sm:px-6 md:px-8">
           <div className="bg-white rounded-lg shadow-xl p-4 sm:p-6 md:p-8">
             <p className="text-center text-red-600 text-xl">Representante não encontrado.</p>
-            <p className="text-center text-xs text-gray-700 mt-3 break-all">{debugInfo}</p>
           </div>
         </div>
       </main>
