@@ -1,47 +1,62 @@
 import RegistrationForm from "@/components/registration-form"
 
-export default async function RepresentantePage({ params }: { params: Promise<{ representanteId: string }> }) {
+export const dynamic = "force-dynamic"
+
+const SUPABASE_URL = "https://cktcebakwziohuthriq.supabase.co"
+const SUPABASE_KEY = "sb_publishable_98xjOgi8OuiOfzGP5Xx5IQ_nfqofurm"
+
+type RepresentanteDbRow = {
+  ID: number | string
+  NOME: string | null
+  WHATSAPP: string | null
+}
+
+export default async function RepresentantePage({
+  params,
+}: {
+  params: Promise<{ representanteId: string }>
+}) {
   const { representanteId } = await params
 
-  const representantes = {
-    "114874": {
-      id: "114874",
-      nome: "Renato De Fátima De Oliveira",
-      whatsapp: "5524999827813",
-    },
-    "109636": {
-      id: "109636",
-      nome: "Joao Marcio De Assafrao",
-      whatsapp: "5521970792051",
-    },
-    "119294": {
-      id: "119294",
-      nome: "Narcisio Marques Da Silva",
-      whatsapp: "5511974805837",
-    },
-    "164146": {
-      id: "164146",
-      nome: "Wanessa Kristiny Chagas Faustino",
-      whatsapp: "5563992182456",
-    },
-    "3685": {
-      id: "3685",
-      nome: "Gustavo Santos Paiva",
-      whatsapp: "5591920077366",
-    },
-    "135302": {
-      id: "135302",
-      nome: "Antonia Erivania Delmiro Jacinto",
-      whatsapp: "558498410187",
-    },
-  "137126": {
-      id: "137126",
-      nome: "Pablo De Carvalho Ferreira",
-      whatsapp: "5521991787186",
-    },
-  }
+  let representante: { id: string; nome: string; whatsapp: string } | null = null
+  let debugInfo = ""
 
-  const representante = representantes[representanteId as keyof typeof representantes]
+  const idNumero = Number(representanteId)
+
+  if (!Number.isInteger(idNumero)) {
+    debugInfo = `ID inválido: ${representanteId}`
+  } else {
+    const endpoint =
+      `${SUPABASE_URL}/rest/v1/representanteserivania03` +
+      `?ID=eq.${encodeURIComponent(String(idNumero))}` +
+      `&select=ID,NOME,WHATSAPP&limit=1`
+
+    try {
+      const res = await fetch(endpoint, {
+        headers: { apikey: SUPABASE_KEY },
+        cache: "no-store",
+      })
+      const body = await res.text()
+
+      if (!res.ok) {
+        debugInfo = `HTTP ${res.status}: ${body}`
+      } else {
+        const rows = JSON.parse(body) as RepresentanteDbRow[]
+        const row = rows[0]
+        if (row && row.NOME) {
+          representante = {
+            id: String(row.ID),
+            nome: row.NOME,
+            whatsapp: row.WHATSAPP ?? "",
+          }
+        } else {
+          debugInfo = `200 vazio: ${body}`
+        }
+      }
+    } catch (err) {
+      debugInfo = `FETCH_ERR: ${err instanceof Error ? err.message : String(err)}`
+    }
+  }
 
   if (!representante) {
     return (
@@ -49,6 +64,7 @@ export default async function RepresentantePage({ params }: { params: Promise<{ 
         <div className="mx-auto max-w-4xl w-full px-3 sm:px-6 md:px-8">
           <div className="bg-white rounded-lg shadow-xl p-4 sm:p-6 md:p-8">
             <p className="text-center text-red-600 text-xl">Representante não encontrado.</p>
+            <p className="text-center text-xs text-gray-700 mt-3 break-all">{debugInfo}</p>
           </div>
         </div>
       </main>
