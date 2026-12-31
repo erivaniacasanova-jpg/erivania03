@@ -1,59 +1,47 @@
 import RegistrationForm from "@/components/registration-form"
 
-export const dynamic = "force-dynamic"
-
-const SUPABASE_URL =
-  process.env.SUPABASE_URL ||
-  process.env.NEXT_PUBLIC_SUPABASE_URL ||
-  "https://cktcebakwziohuthriq.supabase.co"
-
-const SUPABASE_ANON_KEY =
-  process.env.SUPABASE_ANON_KEY ||
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-  "sb_publishable_98xjOgi8OuiOfzGP5Xx5IQ_nfqofurm"
-
-type RepresentanteDbRow = {
-  ID: number | string
-  NOME: string | null
-  WHATSAPP: string | null
-}
-
-export default async function RepresentantePage({
-  params,
-}: {
-  params: Promise<{ representanteId: string }>
-}) {
+export default async function RepresentantePage({ params }: { params: Promise<{ representanteId: string }> }) {
   const { representanteId } = await params
 
-  let representante: { id: string; nome: string; whatsapp: string } | null = null
-
-  const idNumero = Number(representanteId)
-
-  if (Number.isInteger(idNumero)) {
-    const endpoint =
-      `${SUPABASE_URL}/rest/v1/representanteserivania03` +
-      `?ID=eq.${encodeURIComponent(String(idNumero))}` +
-      `&select=ID,NOME,WHATSAPP&limit=1`
-
-    const res = await fetch(endpoint, {
-      headers: {
-        apikey: SUPABASE_ANON_KEY,
-      },
-      cache: "no-store",
-    })
-
-    if (res.ok) {
-      const rows = (await res.json()) as RepresentanteDbRow[]
-      const row = rows[0]
-      if (row && row.NOME) {
-        representante = {
-          id: String(row.ID),
-          nome: row.NOME,
-          whatsapp: row.WHATSAPP ?? "",
-        }
-      }
-    }
+  const representantes = {
+    "114874": {
+      id: "114874",
+      nome: "Renato De Fátima De Oliveira",
+      whatsapp: "5524999827813",
+    },
+    "109636": {
+      id: "109636",
+      nome: "Joao Marcio De Assafrao",
+      whatsapp: "5521970792051",
+    },
+    "119294": {
+      id: "119294",
+      nome: "Narcisio Marques Da Silva",
+      whatsapp: "5511974805837",
+    },
+    "164146": {
+      id: "164146",
+      nome: "Wanessa Kristiny Chagas Faustino",
+      whatsapp: "5563992182456",
+    },
+    "3685": {
+      id: "3685",
+      nome: "Gustavo Santos Paiva",
+      whatsapp: "5591920077366",
+    },
+    "135302": {
+      id: "135302",
+      nome: "Antonia Erivania Delmiro Jacinto",
+      whatsapp: "558498410187",
+    },
+  "137126": {
+      id: "137126",
+      nome: "Pablo De Carvalho Ferreira",
+      whatsapp: "5521991787186",
+    },
   }
+
+  const representante = representantes[representanteId as keyof typeof representantes]
 
   if (!representante) {
     return (
