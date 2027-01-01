@@ -8,7 +8,7 @@ export default function Home() {
           <RegistrationForm />
         </div>
         <footer className="text-center mt-6 md:mt-8 text-xs sm:text-sm text-gray-600 px-2">
-          <p>{"2026 \u00A9 Federal Associados (CNPJ 29.383-343-0001/64) - Todos os direitos reservados |"}</p>
+          <p>{"2027 \u00A9 Federal Associados (CNPJ 29.383-343-0001/64) - Todos os direitos reservados |"}</p>
           <p className="mt-1">{"Você está sendo cadastrado por: Francisco Eliedison Dos Santos"}</p>
         </footer>
       </div>
